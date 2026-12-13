@@ -62,14 +62,14 @@ pronouns:
     display: "It/Its"
     color: "#4ADE80"
     head:
-      texture: "5395d8053c7af2519b04b8f4cd6a7b1da7cc44cf0d64a3b116f3a51acee1e4b7"
+      texture: "978ca9b62aebcc41cd92efb2600e78bc11ce3d2af5f7ccc9ddf2d82309181a10"
       owner: "MHF_Slime"
     subject: "it"
     object: "it"
     possessive: "its"
     lore:
       - "&7Pronouns: &fit / it / its"
-      - "&8Flag: xenogender"
+      - "&8Flag: aroace"
     slot: -1
     permission: ""
   he_they:
@@ -118,14 +118,14 @@ pronouns:
     display: "They/She"
     color: "#C47AD8"
     head:
-      texture: "5c9752b619a891c2121073391f835c86a5d57f48acc78d497de44d9043725559"
+      texture: "30178b2ca9baf51077c685724e2520803ae36c44847d75b181812dae6979abe1"
       owner: "MHF_MushroomCow"
     subject: "they, she"
     object: "them, her"
     possessive: "theirs, hers"
     lore:
       - "&7Pronouns: &fthey/she"
-      - "&8Flag: bigender"
+      - "&8Flag: bisexual"
     slot: -1
     permission: ""
   he_she:
@@ -160,7 +160,7 @@ pronouns:
     display: "Ask Me"
     color: "#9CA3AF"
     head:
-      texture: "1684ecabb042b697c9e970b9929c19976b0db4fc3a3033d0dea9bb8fc0155eeb"
+      texture: "f529966ec074bae2dcba0c7bf14661a5baea554a2dc95aa6d3d812e65ccae91d"
       owner: "MHF_Question"
     subject: ""
     object: ""
@@ -199,14 +199,14 @@ pronouns:
     display: "Xe/Xem"
     color: "#FACC15"
     head:
-      texture: "2b548d33acb61d1489fce81fb26cf43f760143ea28762ad92ae815fa2be7ae5b"
+      texture: "6fe47d57f45a651cdb37a8e7c3cf20efeb7a7c84151b60cf2760c17bd330944b"
       owner: "MHF_Blaze"
     subject: "xe"
     object: "xem"
     possessive: "xyrs"
     lore:
       - "&7Pronouns: &fxe / xem / xyrs"
-      - "&8Flag: nonbinary"
+      - "&8Flag: polyamorous"
     slot: -1
     permission: ""
   xe_xyr:
@@ -297,14 +297,14 @@ pronouns:
     display: "Per/Per"
     color: "#CA8A04"
     head:
-      texture: "b75d1c0cc7e4511c6fedb01cd295af63510596b9064b7a468e3b4214a9197425"
+      texture: "26a4b122af2dd1e13cffe901e41c25e9e0326e8af0b0354352848a0d34d46a2"
       owner: "MHF_OakLog"
     subject: "per"
     object: "per"
     possessive: "pers"
     lore:
       - "&7Pronouns: &fper / per / pers"
-      - "&8Flag: genderflor"
+      - "&8Flag: mlm"
     slot: -1
     permission: ""
   ve_ver:
@@ -353,14 +353,14 @@ pronouns:
     display: "Thon/Thons"
     color: "#DC2626"
     head:
-      texture: "98e489e9cf3c98cc434b0f632c9a76f5fe1061b5f964299c669b657b68e329ad"
+      texture: "8eacaf6076065da59163b302445cdb3a73a0d5f4234bcebc4d09f02e76665307"
       owner: "MHF_TNT"
     subject: "thon"
     object: "thon"
     possessive: "thons"
     lore:
       - "&7Pronouns: &fthon / thon / thons"
-      - "&8Flag: genderfaun"
+      - "&8Flag: lipstick lesbian"
     slot: -1
     permission: ""
   ae_aer:
