@@ -80,17 +80,20 @@ final class PronounHeads {
                     ownerProfiles.put(key, profile);
                     profiles.put(option.id(), profile);
                 } else {
-                    module.plugin().getLogger().warning("Could not load the head of " + option.owner()
-                            + " for pronouns " + option.id() + "; a plain head is shown until the next reload.");
+                    module.plugin().getLogger().warning(headFailure(option));
                 }
                 Thread.sleep(LOOKUP_SPACING_MILLIS);
             } catch (InterruptedException interrupted) {
                 Thread.currentThread().interrupt();
                 return;
             } catch (RuntimeException failure) {
-                module.plugin().getLogger().log(Level.WARNING, "Could not load the head of " + option.owner()
-                        + " for pronouns " + option.id() + "; a plain head is shown until the next reload.", failure);
+                module.plugin().getLogger().log(Level.WARNING, headFailure(option), failure);
             }
         }
+    }
+
+    private static String headFailure(PronounOption option) {
+        return "Could not load the head of " + option.owner() + " for pronouns " + option.id()
+                + "; a plain head is shown until the next reload.";
     }
 }
