@@ -26,7 +26,7 @@ integrations:
     # Registers %pronounsnametags_...% placeholders.
     enabled: true
   luckperms:
-    # Refreshes the tab list when ranks change and gives <prefix> to the chat "format" mode.
+    # Refreshes the tab list when ranks change and gives %prefix% to the chat "format" mode.
     enabled: true
   tab:
     # When TAB is installed, leave nametags and the tab list to TAB.
@@ -38,7 +38,7 @@ modules:
   pronouns:
     enabled: true
 
-# Core messages. Supports & codes, &#RRGGBB hex and MiniMessage tags.
+# Core messages. Use & codes and &#RRGGBB hex. MiniMessage tags like <gold> also work.
 # Set a message to "" to hide it.
 messages:
   no-permission: "%prefix% &cYou do not have permission to do that."

@@ -2,7 +2,7 @@
 # next to their name in nametags, the tab list and chat.
 #
 # The pronoun options themselves are in pronouns.yml next to this file.
-# Text supports & codes, &#RRGGBB hex and MiniMessage tags.
+# Text uses & codes and &#RRGGBB hex. MiniMessage tags like <gold> also work.
 
 enabled: true
 
@@ -32,10 +32,10 @@ chat:
   tag-format: " %color%[%pronouns%]"
   # wrap:   keep whatever chat format is already used (vanilla or another chat
   #         plugin) and add the tag right after the player's name.
-  # format: use the format below instead. Tags: <prefix> (LuckPerms prefix),
-  #         <name>, <pronouns> and <message>.
+  # format: use the format below instead. Tokens: %prefix% (LuckPerms prefix),
+  #         %name%, %pronouns% and %message%.
   mode: wrap
-  format: "<prefix><name><pronouns> <dark_gray>» <white><message>"
+  format: "%prefix%%name%%pronouns% &8» &f%message%"
 
 # Value of %pronounsnametags_tag%. Uses & codes so TAB and other plugins can read it.
 placeholders:
@@ -136,4 +136,4 @@ messages:
   nothing-to-remove: "%prefix% &cYou have no pronouns selected."
 
 # Managed by the plugin. Do not edit: it decides when this file is updated.
-config-version: 1
+config-version: 2

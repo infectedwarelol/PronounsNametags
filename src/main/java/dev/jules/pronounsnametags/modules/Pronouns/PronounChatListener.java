@@ -13,7 +13,7 @@ import java.util.Locale;
 
 final class PronounChatListener implements Listener {
 
-    private static final String DEFAULT_FORMAT = "<prefix><name><pronouns> <dark_gray>» <white><message>";
+    private static final String DEFAULT_FORMAT = "%prefix%%name%%pronouns% &8» &f%message%";
 
     private final Pronouns module;
 
@@ -33,7 +33,9 @@ final class PronounChatListener implements Listener {
         Component tag = module.tag(option, "chat.tag-format");
         String mode = module.config().getString("chat.mode", "wrap");
         if ("format".equals(mode.toLowerCase(Locale.ROOT))) {
-            String template = module.config().getString("chat.format", DEFAULT_FORMAT);
+            String template = module.config().getString("chat.format", DEFAULT_FORMAT)
+                    .replace("%prefix%", "<prefix>").replace("%name%", "<name>")
+                    .replace("%pronouns%", "<pronouns>").replace("%message%", "<message>");
             Component prefix = Text.parse(module.luckPermsPrefix(event.getPlayer().getUniqueId()));
             event.renderer((source, displayName, message, viewer) -> Text.format(template,
                     Placeholder.component("prefix", prefix),
