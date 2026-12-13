@@ -26,6 +26,10 @@ refresh-ticks: 1
 nametag:
   enabled: true
   format: " %color%[%pronouns%]"
+  # When another plugin already put the player in a scoreboard team, move them into the pronoun
+  # team and copy that team's color, prefix, suffix and options, so the nametag still shows pronouns.
+  # Stops by itself and logs a warning if the other plugin keeps moving players back.
+  take-over-teams: true
 
 tablist:
   enabled: true
@@ -166,4 +170,4 @@ messages:
   custom-cancelled: "%prefix% %primary%Custom pronouns cancelled."
 
 # Managed by the plugin. Do not edit: it decides when this file is updated.
-config-version: 5
+config-version: 6

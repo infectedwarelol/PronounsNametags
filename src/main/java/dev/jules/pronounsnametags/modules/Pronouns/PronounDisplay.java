@@ -1,6 +1,7 @@
 package dev.jules.pronounsnametags.modules.Pronouns;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Scoreboard;
@@ -26,12 +27,23 @@ final class PronounDisplay {
     private record Nametag(String entry, Component suffix) {
     }
 
+    private record Borrowed(Component prefix, Component suffix) {
+    }
+
+    private static final int TAKEOVER_LIMIT = 40;
+    private static final long TAKEOVER_WINDOW_MILLIS = 10_000L;
+
     private final Pronouns module;
     private final Map<UUID, TabName> tabNames = new ConcurrentHashMap<>();
     private final Map<UUID, Component> tabTags = new ConcurrentHashMap<>();
     private final Map<UUID, Nametag> nametags = new ConcurrentHashMap<>();
 
+    private final Map<String, Borrowed> borrowed = new ConcurrentHashMap<>();
+
     private volatile boolean scoreboardSupported = true;
+    private volatile boolean takeoverAllowed = true;
+    private long takeoverWindowStart;
+    private int takeoversInWindow;
 
     PronounDisplay(Pronouns module) {
         this.module = module;
@@ -92,6 +104,7 @@ final class PronounDisplay {
         tabTags.clear();
         nametags.clear();
         syncNametags();
+        borrowed.clear();
     }
 
     private void syncNametags() {
@@ -124,16 +137,23 @@ final class PronounDisplay {
             Nametag nametag = entry.getValue();
             String teamName = teamName(entry.getKey());
             Team own = board.getTeam(teamName);
-            Team current = board.getEntryTeam(nametag.entry());
-            if (current != null && current != own) {
+            Team found = board.getEntryTeam(nametag.entry());
+            Team current = found == null || found.getName().equals(teamName) ? null : found;
+            if (current != null && !takeOver(current)) {
                 continue;
             }
             wanted.add(teamName);
             if (own == null) {
                 own = board.registerNewTeam(teamName);
             }
-            if (!nametag.suffix().equals(own.suffix())) {
-                own.suffix(nametag.suffix());
+            if (current != null) {
+                copySettings(current, own);
+                borrowed.put(teamName, new Borrowed(current.prefix(), current.suffix()));
+            }
+            Borrowed kept = borrowed.get(teamName);
+            Component suffix = kept == null ? nametag.suffix() : kept.suffix().append(nametag.suffix());
+            if (!suffix.equals(own.suffix())) {
+                own.suffix(suffix);
             }
             if (!own.hasEntry(nametag.entry())) {
                 own.addEntry(nametag.entry());
@@ -143,6 +163,37 @@ final class PronounDisplay {
             if (team.getName().startsWith(TEAM_PREFIX) && !wanted.contains(team.getName())) {
                 team.unregister();
             }
+        }
+    }
+
+    private boolean takeOver(Team foreign) {
+        if (!takeoverAllowed || !module.config().getBoolean("nametag.take-over-teams", true)) {
+            return false;
+        }
+        long now = System.currentTimeMillis();
+        if (now - takeoverWindowStart > TAKEOVER_WINDOW_MILLIS) {
+            takeoverWindowStart = now;
+            takeoversInWindow = 0;
+        }
+        if (++takeoversInWindow > TAKEOVER_LIMIT) {
+            takeoverAllowed = false;
+            module.plugin().getLogger().warning("Another plugin keeps putting players back in its team " + foreign.getName()
+                    + ", so pronouns are no longer added to nametags until the next reload. "
+                    + "Turn off that plugin's nametag teams or set nametag.take-over-teams to false.");
+            return false;
+        }
+        return true;
+    }
+
+    private static void copySettings(Team from, Team to) {
+        if (from.hasColor() && from.color() instanceof NamedTextColor named) {
+            to.color(named);
+        }
+        to.prefix(from.prefix());
+        to.setAllowFriendlyFire(from.allowFriendlyFire());
+        to.setCanSeeFriendlyInvisibles(from.canSeeFriendlyInvisibles());
+        for (Team.Option option : Team.Option.values()) {
+            to.setOption(option, from.getOption(option));
         }
     }
 
