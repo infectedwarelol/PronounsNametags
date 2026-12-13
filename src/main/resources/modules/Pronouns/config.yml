@@ -55,6 +55,7 @@ gui:
     remove: 47
     close: 49
     info: 51
+    custom: 50
     next: 53
   items:
     option:
@@ -86,6 +87,14 @@ gui:
       name: "&8Remove pronouns"
       lore:
         - "&7You have no pronouns selected."
+    custom:
+      material: NAME_TAG
+      name: "&#C084FC&lCustom pronouns"
+      lore:
+        - "&7Type your own pronouns in chat."
+        - "&7Letters, numbers, spaces and / - ' . only."
+        - ""
+        - "&eClick to type"
     close:
       material: DARK_OAK_DOOR
       name: "&cClose"
@@ -105,6 +114,19 @@ gui:
       material: GRAY_STAINED_GLASS_PANE
       name: " "
       lore: []
+
+# Custom pronouns: players click the name tag in the menu and type their own in chat.
+# Needs pronounsnametags.custom (everyone has it by default).
+custom:
+  enabled: true
+  # Color of custom pronouns in the tag.
+  color: "#C084FC"
+  # Longest custom text allowed (1 to 32).
+  max-length: 20
+  # Seconds to wait for the typed text (5 to 600).
+  timeout-seconds: 60
+  # Typing this stops the prompt.
+  cancel-word: cancel
 
 # Sound keys, for example minecraft:entity.experience_orb.pickup
 sounds:
@@ -134,6 +156,9 @@ messages:
   already-selected: "%prefix% %primary%You already use %color%%pronouns%%primary%."
   removed: "%prefix% %primary%Your pronouns were removed."
   nothing-to-remove: "%prefix% &cYou have no pronouns selected."
+  custom-prompt: "%prefix% %primary%Type your pronouns in chat, like %accent%she/they%primary%. Type %accent%cancel%primary% to stop. You have %seconds%s."
+  custom-invalid: "%prefix% &cUse 1 to %max% letters, numbers, spaces and / - ' . only. Try again or type cancel."
+  custom-cancelled: "%prefix% %primary%Custom pronouns cancelled."
 
 # Managed by the plugin. Do not edit: it decides when this file is updated.
-config-version: 2
+config-version: 3

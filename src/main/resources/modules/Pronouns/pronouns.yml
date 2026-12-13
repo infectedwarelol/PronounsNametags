@@ -34,7 +34,7 @@ pronouns:
     display: "She/Her"
     color: "#F5A9B8"
     head:
-      texture: "f74dda4e8263d48d7794d2e19c4e6c684cbc38c63599cba8fa94f6430b4f2427"
+      texture: "a2195e29c750572a52ef66f69ceba70d71a386e69ef20c0c6eab6a1dc6fd06ea"
       owner: "MHF_Pig"
     subject: "she"
     object: "her"
@@ -62,42 +62,42 @@ pronouns:
     display: "It/Its"
     color: "#4ADE80"
     head:
-      texture: "cbb6332164383575686660737684bc44f00de2ce332f41f7e9ffd866145a95bf"
+      texture: "5395d8053c7af2519b04b8f4cd6a7b1da7cc44cf0d64a3b116f3a51acee1e4b7"
       owner: "MHF_Slime"
     subject: "it"
     object: "it"
     possessive: "its"
     lore:
       - "&7Pronouns: &fit / it / its"
-      - "&8Flag: agender"
+      - "&8Flag: xenogender"
     slot: -1
     permission: ""
   he_they:
     display: "He/They"
     color: "#7DA2F7"
     head:
-      texture: "37289c82cef83d6bb7cb9ae7e1c4a2022f8b2d4de0abb6916f88d086097ef0f"
+      texture: "1864e578a820a78115bc07878fa488f6186916f3b1bba6a9f0c4d001ed37a53b"
       owner: "MHF_Ocelot"
     subject: "he, they"
     object: "him, them"
     possessive: "his, theirs"
     lore:
       - "&7Pronouns: &fhe/they"
-      - "&8Flag: demiboy"
+      - "&8Flag: androgyne"
     slot: -1
     permission: ""
   she_they:
     display: "She/They"
     color: "#E59BD9"
     head:
-      texture: "716d96b0c94671b7117f4f3346c3d685f77257960f7f9daf53948563fa33bd20"
+      texture: "3a8d1c666bcf5047f9aa83ba6aecb2a73c7522e1af44834a82679a8d45102bb9"
       owner: "MHF_Chicken"
     subject: "she, they"
     object: "her, them"
     possessive: "hers, theirs"
     lore:
       - "&7Pronouns: &fshe/they"
-      - "&8Flag: demigirl"
+      - "&8Flag: enbian"
     slot: -1
     permission: ""
   they_he:
@@ -118,7 +118,7 @@ pronouns:
     display: "They/She"
     color: "#C47AD8"
     head:
-      texture: "31d1256a1209dc5e0582fc0a20f7daf8c88792e7ab86bbf981cd6f04c8eb617f"
+      texture: "5c9752b619a891c2121073391f835c86a5d57f48acc78d497de44d9043725559"
       owner: "MHF_MushroomCow"
     subject: "they, she"
     object: "them, her"
@@ -160,7 +160,7 @@ pronouns:
     display: "Ask Me"
     color: "#9CA3AF"
     head:
-      texture: "23c3f410179f69adb11fa8db83e48ed7a914a04cca0c4822dc2c559aec82d8ac"
+      texture: "1684ecabb042b697c9e970b9929c19976b0db4fc3a3033d0dea9bb8fc0155eeb"
       owner: "MHF_Question"
     subject: ""
     object: ""
@@ -186,7 +186,7 @@ pronouns:
     display: "Use My Name"
     color: "#F3F4F6"
     head:
-      texture: "94db6163a49a36ed98d44b45eeb2e82c451b7f46995b8e15eecf3889528266bc"
+      texture: "d949c6371f4ade495135a0b0c92c9f7f8feca1431f9555eba86ef4d0f2c6a45b"
       owner: "MHF_Steve"
     subject: ""
     object: ""
@@ -199,7 +199,7 @@ pronouns:
     display: "Xe/Xem"
     color: "#FACC15"
     head:
-      texture: "9f9f555e10ad18b328f99b608f656d998c2a1236de5fd3ea042de609ba35c513"
+      texture: "2b548d33acb61d1489fce81fb26cf43f760143ea28762ad92ae815fa2be7ae5b"
       owner: "MHF_Blaze"
     subject: "xe"
     object: "xem"
@@ -213,14 +213,14 @@ pronouns:
     display: "Xe/Xyr"
     color: "#F59E0B"
     head:
-      texture: "155e4dff24ec80fbf3323d2233ed652cc0dbaf13ad18c7e3ea8351270cdf4ab9"
+      texture: "53b406c91675b8ed44437740cefb9e9146213f5c853c36f29b4dc6d8563b59b4"
       owner: "MHF_LavaSlime"
     subject: "xe"
     object: "xyr"
     possessive: "xyrs"
     lore:
       - "&7Pronouns: &fxe / xyr / xyrs"
-      - "&8Flag: novigender"
+      - "&8Flag: lithromantic"
     slot: -1
     permission: ""
   ze_zir:
@@ -241,14 +241,14 @@ pronouns:
     display: "Ze/Hir"
     color: "#84CC16"
     head:
-      texture: "ea6b0e89c3b453f915059d88bb8e4ede596deecbcf575b9373dc616e4de84d28"
+      texture: "494d4a03e727a0b44a2f3fc67d9bcd89a44dd89cce85aeb275f36df11230e82"
       owner: "MHF_Melon"
     subject: "ze"
     object: "hir"
     possessive: "hirs"
     lore:
       - "&7Pronouns: &fze / hir / hirs"
-      - "&8Flag: genderqueer"
+      - "&8Flag: polysexual"
     slot: -1
     permission: ""
   ze_zem:
@@ -269,14 +269,14 @@ pronouns:
     display: "Ey/Em"
     color: "#E879F9"
     head:
-      texture: "62ca9b5af3b92b0b6832547fd2b4cbd410230ce5bca8d2694a1b7b36ec568067"
+      texture: "640285dc227131bb407babcf98fe95b72633c54e17e49c076fc6a11444caf44e"
       owner: "MHF_Cake"
     subject: "ey"
     object: "em"
     possessive: "eirs"
     lore:
       - "&7Pronouns: &fey / em / eirs"
-      - "&8Flag: neutrois"
+      - "&8Flag: androromantic"
     slot: -1
     permission: ""
   fae_faer:
@@ -297,7 +297,7 @@ pronouns:
     display: "Per/Per"
     color: "#CA8A04"
     head:
-      texture: "735f55038e00eb0be153fe63ef59c0139ed1aa327bae8e3c1961aeb4e12afa3b"
+      texture: "b75d1c0cc7e4511c6fedb01cd295af63510596b9064b7a468e3b4214a9197425"
       owner: "MHF_OakLog"
     subject: "per"
     object: "per"
@@ -311,14 +311,14 @@ pronouns:
     display: "Ve/Ver"
     color: "#E5E7EB"
     head:
-      texture: "def9c84a5d0502b27173d2bf4af5e1e8cb0370f28dd86f886c761ca4b868c9be"
+      texture: "dd2291bb7a71c8bed230c24dc38bde895d01c6842e31a8419f71ea2170917eeb"
       owner: "MHF_Sheep"
     subject: "ve"
     object: "ver"
     possessive: "vis"
     lore:
       - "&7Pronouns: &fve / ver / vis"
-      - "&8Flag: agender"
+      - "&8Flag: pansexual"
     slot: -1
     permission: ""
   e_em:
@@ -339,21 +339,21 @@ pronouns:
     display: "Co/Cos"
     color: "#B45309"
     head:
-      texture: "bf2865f59cf9881f31c0cc3a9ca66f442e5af26f094ed43c915cc0e1d1621af1"
+      texture: "d8c00f3c5af4166843df7a40e771ca6de8f69a2a9adf47a54c0b9c9779122202"
       owner: "MHF_CoconutB"
     subject: "co"
     object: "co"
     possessive: "cos"
     lore:
       - "&7Pronouns: &fco / co / cos"
-      - "&8Flag: demiandrogyne"
+      - "&8Flag: intersex"
     slot: -1
     permission: ""
   thon_thons:
     display: "Thon/Thons"
     color: "#DC2626"
     head:
-      texture: "1bf8bfc2426aaeeefc689b20f64bf40ba32b41f42ade0c68d18cd5fdcd510b26"
+      texture: "98e489e9cf3c98cc434b0f632c9a76f5fe1061b5f964299c669b657b68e329ad"
       owner: "MHF_TNT"
     subject: "thon"
     object: "thon"

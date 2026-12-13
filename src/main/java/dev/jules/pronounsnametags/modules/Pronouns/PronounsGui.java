@@ -38,6 +38,7 @@ final class PronounsGui extends Gui {
     private final int removeSlot;
     private final int closeSlot;
     private final int infoSlot;
+    private final int customSlot;
 
     private int page;
 
@@ -54,6 +55,7 @@ final class PronounsGui extends Gui {
         this.removeSlot = slot(config, "gui.slots.remove", 47, size);
         this.closeSlot = slot(config, "gui.slots.close", 49, size);
         this.infoSlot = slot(config, "gui.slots.info", 51, size);
+        this.customSlot = slot(config, "gui.slots.custom", 50, size);
         this.contentSlots = contentSlots(config, size);
         this.pages = layout(module.visibleOptions(viewer));
         render();
@@ -73,6 +75,8 @@ final class PronounsGui extends Gui {
             choose(player, option);
         } else if (slot == removeSlot) {
             remove(player);
+        } else if (slot == customSlot && canUseCustom(player)) {
+            custom(player);
         } else if (slot == closeSlot) {
             module.scheduler().runForLater(player, player::closeInventory, 1L);
         } else if (slot == previousSlot && page > 0) {
@@ -116,6 +120,17 @@ final class PronounsGui extends Gui {
         render();
     }
 
+    private boolean canUseCustom(Player player) {
+        return module.customEnabled() && player.hasPermission("pronounsnametags.custom");
+    }
+
+    private void custom(Player player) {
+        module.scheduler().runForLater(player, () -> {
+            player.closeInventory();
+            module.promptCustom(player);
+        }, 1L);
+    }
+
     private void render() {
         Inventory inventory = getInventory();
         inventory.clear();
@@ -142,6 +157,10 @@ final class PronounsGui extends Gui {
         place(closeSlot, button(config, "gui.items.close", Material.DARK_OAK_DOOR, "&cClose", "close",
                 pageText, pagesText));
         place(infoSlot, infoItem(config, selected));
+        if (canUseCustom(viewer)) {
+            place(customSlot, button(config, "gui.items.custom", Material.NAME_TAG, "&#C084FC&lCustom pronouns",
+                    "custom", pageText, pagesText));
+        }
         ConfigurationSection filler = config.getConfigurationSection("gui.items.filler");
         if (filler != null && filler.getBoolean("enabled", true)) {
             ItemStack fillerItem = button(config, "gui.items.filler", Material.GRAY_STAINED_GLASS_PANE, " ",

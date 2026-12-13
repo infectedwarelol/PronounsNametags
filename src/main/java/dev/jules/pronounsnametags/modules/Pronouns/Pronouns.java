@@ -44,17 +44,22 @@ public final class Pronouns extends Module implements Listener {
     private static final Pattern TEXTURE_HASH = Pattern.compile("[0-9a-fA-F]{32,128}");
     private static final Pattern OPTION_ID = Pattern.compile("[a-z0-9_-]{1,32}");
     private static final String TEXTURE_URL = "http://textures.minecraft.net/texture/";
+    private static final String CUSTOM_ID = "+custom";
+    private static final Pattern CUSTOM_TEXT = Pattern.compile("[\\p{L}\\p{N} /'.-]+");
+    private static final Pattern SPACES = Pattern.compile("\\s+");
 
     private final Map<UUID, Long> lastClick = new ConcurrentHashMap<>();
     private final Set<String> optionPermissions = ConcurrentHashMap.newKeySet();
     private final LuckPermsHook luckPerms = new LuckPermsHook();
     private final PronounHeads heads = new PronounHeads(this);
     private final PronounDisplay display = new PronounDisplay(this);
+    private final PronounCustomPrompt customPrompt = new PronounCustomPrompt(this);
 
     private volatile PlayerDataStore<PronounSelection> store;
     private volatile Map<String, PronounOption> options = Map.of();
     private volatile long clickCooldownMillis;
     private volatile boolean deferToTab;
+    private volatile TextColor customColor = TextColor.color(0xC084FC);
 
     public Pronouns(PronounsNametags plugin) {
         super(plugin);
@@ -70,10 +75,13 @@ public final class Pronouns extends Module implements Listener {
                     + "Add %pronounsnametags_tag% to your TAB config to show pronouns there.");
         }
         options = loadOptions();
+        TextColor configuredCustomColor = TextColor.fromHexString(config().getString("custom.color", "#C084FC").trim());
+        customColor = configuredCustomColor == null ? TextColor.color(0xC084FC) : configuredCustomColor;
         heads.prepare(options.values());
         store = new PlayerDataStore<>(plugin().getLogger(), new File(dataFolder(), "players"), PronounSelection.CODEC);
         listen(this);
         listen(new PronounChatListener(this));
+        listen(customPrompt);
         command(new PronounsMenuCommand(this,
                 config().getString("command.name", "pronouns"),
                 config().getString("command.description", "Choose your pronouns"),
@@ -115,6 +123,7 @@ public final class Pronouns extends Module implements Listener {
         }
         optionPermissions.clear();
         lastClick.clear();
+        customPrompt.clear();
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -171,12 +180,57 @@ public final class Pronouns extends Module implements Listener {
     public PronounOption selected(UUID playerId) {
         PlayerDataStore<PronounSelection> activeStore = store;
         PronounSelection selection = activeStore == null ? null : activeStore.getIfLoaded(playerId);
-        return selection == null || selection.isEmpty() ? null : options.get(selection.optionId());
+        if (selection == null || selection.isEmpty()) {
+            return null;
+        }
+        if (selection.isCustom()) {
+            return customEnabled() ? customOption(selection.custom()) : null;
+        }
+        return options.get(selection.optionId());
     }
 
     public void select(UUID playerId, PronounOption option) {
+        store(playerId, option == null ? PronounSelection.NONE : PronounSelection.option(option.id()));
+    }
+
+    void selectCustom(UUID playerId, String text) {
+        store(playerId, PronounSelection.custom(text));
+    }
+
+    boolean customEnabled() {
+        return config().getBoolean("custom.enabled", true);
+    }
+
+    int customMaxLength() {
+        return Math.clamp(config().getInt("custom.max-length", 20), 1, 32);
+    }
+
+    void promptCustom(Player player) {
+        customPrompt.begin(player);
+    }
+
+    String cleanCustom(String raw) {
+        if (raw == null) {
+            return null;
+        }
+        String cleaned = SPACES.matcher(raw.trim()).replaceAll(" ");
+        if (cleaned.isEmpty() || cleaned.length() > customMaxLength() || !CUSTOM_TEXT.matcher(cleaned).matches()) {
+            return null;
+        }
+        return cleaned;
+    }
+
+    private PronounOption customOption(String text) {
+        String[] parts = text.split("/", -1);
+        return new PronounOption(CUSTOM_ID, text, customColor, "", "", List.of(), -1, "",
+                parts[0].trim(),
+                parts.length > 1 ? parts[1].trim() : "",
+                parts.length > 2 ? parts[2].trim() : "");
+    }
+
+    private void store(UUID playerId, PronounSelection selection) {
         PlayerDataStore<PronounSelection> activeStore = store;
-        activeStore.put(playerId, option == null ? PronounSelection.NONE : new PronounSelection(option.id()));
+        activeStore.put(playerId, selection);
         scheduler().runAsync(() -> {
             activeStore.flush(playerId);
             if (Bukkit.getPlayer(playerId) == null) {

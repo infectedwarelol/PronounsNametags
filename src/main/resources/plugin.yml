@@ -24,6 +24,9 @@ permissions:
   pronounsnametags.pronouns:
     description: Allows /pronouns to open the pronoun menu.
     default: true
+  pronounsnametags.custom:
+    description: Allows typing custom pronouns from the /pronouns menu.
+    default: true
   pronounsnametags.set:
     description: Allows /pronounsnametags set and clear for any player.
     default: op
