@@ -28,6 +28,14 @@ integrations:
   luckperms:
     # Refreshes the tab list when ranks change and gives %prefix% to the chat "format" mode.
     enabled: true
+    # Also gives players their pronoun tag as a LuckPerms suffix (temporary, never saved to LuckPerms),
+    # so plugins that show LuckPerms suffixes in nametags, the tab list or chat show pronouns too.
+    # The text comes from placeholders.tag-format in modules/Pronouns/config.yml.
+    # Turn the matching nametag/tablist/chat options off there if a tag shows twice.
+    suffix:
+      enabled: true
+      # Higher wins over other suffixes.
+      priority: 100
   tab:
     # When TAB is installed, leave nametags and the tab list to TAB.
     # Add %pronounsnametags_tag% to your TAB config instead (see docs/integrations.md).
@@ -62,4 +70,4 @@ messages:
   modules-line: "&8» %state% &f%module% &8(&7%folder%&8)"
 
 # Managed by the plugin. Do not edit: it decides when this file is updated.
-config-version: 1
+config-version: 2

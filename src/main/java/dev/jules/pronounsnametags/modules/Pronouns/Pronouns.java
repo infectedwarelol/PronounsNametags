@@ -110,6 +110,9 @@ public final class Pronouns extends Module implements Listener {
     protected void onDisable() {
         luckPerms.unwatch();
         for (Player online : Bukkit.getOnlinePlayers()) {
+            applyLuckPermsSuffix(online.getUniqueId(), null);
+        }
+        for (Player online : Bukkit.getOnlinePlayers()) {
             if (Bukkit.isOwnedByCurrentRegion(online)
                     && online.getOpenInventory().getTopInventory().getHolder(false) instanceof PronounsGui) {
                 online.closeInventory();
@@ -328,8 +331,19 @@ public final class Pronouns extends Module implements Listener {
 
     private void applyDisplay(Player player) {
         if (isRunning() && player.isOnline()) {
-            display.apply(player, selected(player.getUniqueId()));
+            PronounOption option = selected(player.getUniqueId());
+            display.apply(player, option);
+            applyLuckPermsSuffix(player.getUniqueId(), option);
         }
+    }
+
+    private void applyLuckPermsSuffix(UUID playerId, PronounOption option) {
+        if (!plugin().getConfig().getBoolean("integrations.luckperms.enabled", true)) {
+            return;
+        }
+        boolean enabled = plugin().getConfig().getBoolean("integrations.luckperms.suffix.enabled", true);
+        int priority = plugin().getConfig().getInt("integrations.luckperms.suffix.priority", 100);
+        luckPerms.suffix(playerId, enabled && option != null ? placeholderTag(option) : "", priority);
     }
 
     private Map<String, PronounOption> loadOptions() {
