@@ -90,6 +90,10 @@ public final class Pronouns extends Module implements Listener {
         long autosaveTicks = Math.clamp(config().getLong("autosave-seconds", 300L), 30L, 86_400L) * 20L;
         PlayerDataStore<PronounSelection> activeStore = store;
         track(scheduler().runAsyncTimer(activeStore::flushAll, autosaveTicks, autosaveTicks));
+        if (!deferToTab) {
+            long refreshTicks = Math.clamp(config().getLong("refresh-seconds", 2L), 1L, 60L) * 20L;
+            track(scheduler().runGlobalTimer(display::refreshAll, refreshTicks, refreshTicks));
+        }
         if (plugin().getConfig().getBoolean("integrations.luckperms.enabled", true)) {
             luckPerms.watch(plugin(), this::refreshLater);
         }

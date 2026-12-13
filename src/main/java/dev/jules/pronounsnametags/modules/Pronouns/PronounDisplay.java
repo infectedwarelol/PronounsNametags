@@ -7,7 +7,11 @@ import org.bukkit.scoreboard.Scoreboard;
 import org.bukkit.scoreboard.Team;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -19,8 +23,13 @@ final class PronounDisplay {
     private record TabName(Component base, Component applied) {
     }
 
+    private record Nametag(String entry, Component suffix) {
+    }
+
     private final Pronouns module;
     private final Map<UUID, TabName> tabNames = new ConcurrentHashMap<>();
+    private final Map<UUID, Component> tabTags = new ConcurrentHashMap<>();
+    private final Map<UUID, Nametag> nametags = new ConcurrentHashMap<>();
 
     private volatile boolean scoreboardSupported = true;
 
@@ -32,24 +41,45 @@ final class PronounDisplay {
         if (module.deferToTab()) {
             return;
         }
-        if (module.config().getBoolean("nametag.enabled", true)) {
-            applyNametag(player, option == null ? null : module.tag(option, "nametag.format"));
+        UUID playerId = player.getUniqueId();
+        Component nametag = option != null && module.config().getBoolean("nametag.enabled", true)
+                ? module.tag(option, "nametag.format") : null;
+        if (nametag == null) {
+            nametags.remove(playerId);
         } else {
-            applyNametag(player, null);
+            nametags.put(playerId, new Nametag(player.getName(), nametag));
         }
-        if (module.config().getBoolean("tablist.enabled", true)) {
-            applyTabName(player, option == null ? null : module.tag(option, "tablist.format"));
+        syncNametags();
+        Component tabTag = option != null && module.config().getBoolean("tablist.enabled", true)
+                ? module.tag(option, "tablist.format") : null;
+        if (tabTag == null) {
+            tabTags.remove(playerId);
         } else {
-            applyTabName(player, null);
+            tabTags.put(playerId, tabTag);
         }
+        applyTabName(player, tabTag);
     }
 
     void forget(Player player) {
-        tabNames.remove(player.getUniqueId());
+        UUID playerId = player.getUniqueId();
+        tabNames.remove(playerId);
+        tabTags.remove(playerId);
+        if (nametags.remove(playerId) != null) {
+            syncNametags();
+        }
+    }
+
+    void refreshAll() {
         if (module.deferToTab()) {
             return;
         }
-        applyNametag(player, null);
+        syncNametags();
+        for (Player online : Bukkit.getOnlinePlayers()) {
+            Component tabTag = tabTags.get(online.getUniqueId());
+            if (tabTag != null) {
+                module.scheduler().runFor(online, () -> keepTabName(online, tabTag));
+            }
+        }
     }
 
     void clearAll() {
@@ -59,47 +89,74 @@ final class PronounDisplay {
             }
         }
         tabNames.clear();
-        if (!scoreboardSupported) {
-            return;
-        }
-        try {
-            Scoreboard board = Bukkit.getScoreboardManager().getMainScoreboard();
-            for (Team team : new ArrayList<>(board.getTeams())) {
-                if (team.getName().startsWith(TEAM_PREFIX)) {
-                    team.unregister();
-                }
-            }
-        } catch (UnsupportedOperationException | IllegalStateException unavailable) {
-            scoreboardSupported = false;
-        }
+        tabTags.clear();
+        nametags.clear();
+        syncNametags();
     }
 
-    private void applyNametag(Player player, Component tag) {
+    private void syncNametags() {
         if (!scoreboardSupported) {
             return;
         }
         try {
-            Scoreboard board = Bukkit.getScoreboardManager().getMainScoreboard();
-            String teamName = TEAM_PREFIX + player.getUniqueId().toString().replace("-", "").substring(0, TEAM_ID_LENGTH);
-            Team own = board.getTeam(teamName);
-            Team current = board.getEntryTeam(player.getName());
-            if (tag == null || (current != null && current != own)) {
-                if (own != null) {
-                    own.unregister();
-                }
-                return;
-            }
-            if (own == null) {
-                own = board.registerNewTeam(teamName);
-            }
-            own.suffix(tag);
-            if (!own.hasEntry(player.getName())) {
-                own.addEntry(player.getName());
+            for (Scoreboard board : boards()) {
+                syncBoard(board);
             }
         } catch (UnsupportedOperationException | IllegalStateException unavailable) {
             scoreboardSupported = false;
             module.plugin().getLogger().warning("This server does not allow scoreboard teams from plugins (Folia), "
                     + "so pronouns are not added to nametags. Use TAB with %pronounsnametags_tag% instead.");
+        }
+    }
+
+    private Set<Scoreboard> boards() {
+        Set<Scoreboard> boards = Collections.newSetFromMap(new IdentityHashMap<>());
+        boards.add(Bukkit.getScoreboardManager().getMainScoreboard());
+        for (Player online : Bukkit.getOnlinePlayers()) {
+            boards.add(online.getScoreboard());
+        }
+        return boards;
+    }
+
+    private void syncBoard(Scoreboard board) {
+        Set<String> wanted = new HashSet<>();
+        for (Map.Entry<UUID, Nametag> entry : nametags.entrySet()) {
+            Nametag nametag = entry.getValue();
+            String teamName = teamName(entry.getKey());
+            Team own = board.getTeam(teamName);
+            Team current = board.getEntryTeam(nametag.entry());
+            if (current != null && current != own) {
+                continue;
+            }
+            wanted.add(teamName);
+            if (own == null) {
+                own = board.registerNewTeam(teamName);
+            }
+            if (!nametag.suffix().equals(own.suffix())) {
+                own.suffix(nametag.suffix());
+            }
+            if (!own.hasEntry(nametag.entry())) {
+                own.addEntry(nametag.entry());
+            }
+        }
+        for (Team team : new ArrayList<>(board.getTeams())) {
+            if (team.getName().startsWith(TEAM_PREFIX) && !wanted.contains(team.getName())) {
+                team.unregister();
+            }
+        }
+    }
+
+    private static String teamName(UUID playerId) {
+        return TEAM_PREFIX + playerId.toString().replace("-", "").substring(0, TEAM_ID_LENGTH);
+    }
+
+    private void keepTabName(Player player, Component tag) {
+        if (!player.isOnline() || !tag.equals(tabTags.get(player.getUniqueId()))) {
+            return;
+        }
+        TabName previous = tabNames.get(player.getUniqueId());
+        if (previous == null || !previous.applied().equals(player.playerListName())) {
+            applyTabName(player, tag);
         }
     }
 

@@ -11,7 +11,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandMap;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.FileConfiguration;
-import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 
@@ -152,9 +151,7 @@ public abstract class Module {
     }
 
     private void syncCommands() {
-        for (Player online : Bukkit.getOnlinePlayers()) {
-            plugin.scheduler().runFor(online, online::updateCommands);
-        }
+        plugin.scheduler().updateCommandsSoon();
     }
 
     protected final void track(ScheduledTask task) {

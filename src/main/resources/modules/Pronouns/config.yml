@@ -16,6 +16,10 @@ command:
 # Every change is also saved right away.
 autosave-seconds: 300
 
+# How often nametags and tab names are checked and put back, in seconds (1 to 60).
+# Keeps tags visible when another plugin gives players its own scoreboard or changes their tab name.
+refresh-seconds: 2
+
 # The pronoun tag. %color% is the option's color and %pronouns% its name.
 # The leading space keeps the tag apart from the username.
 nametag:
@@ -161,4 +165,4 @@ messages:
   custom-cancelled: "%prefix% %primary%Custom pronouns cancelled."
 
 # Managed by the plugin. Do not edit: it decides when this file is updated.
-config-version: 3
+config-version: 4
