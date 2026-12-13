@@ -4,6 +4,7 @@ import dev.jules.pronounsnametags.utils.Text;
 import io.papermc.paper.chat.ChatRenderer;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.TextReplacementConfig;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
@@ -101,7 +102,17 @@ final class PronounChatListener implements Listener {
     @SuppressWarnings("OverrideOnly")
     private static void wrap(AsyncChatEvent event, Component tag) {
         ChatRenderer original = event.renderer();
-        event.renderer((source, displayName, message, viewer) ->
-                original.render(source, displayName.append(tag), message, viewer));
+        String plainTag = PlainTextComponentSerializer.plainText().serialize(tag).trim();
+        event.renderer((source, displayName, message, viewer) -> {
+            Component rendered = original.render(source, displayName.append(tag), message, viewer);
+            if (plainTag.isEmpty() || PlainTextComponentSerializer.plainText().serialize(rendered).contains(plainTag)) {
+                return rendered;
+            }
+            return rendered.replaceText(TextReplacementConfig.builder()
+                    .matchLiteral(source.getName())
+                    .once()
+                    .replacement(name -> name.append(tag))
+                    .build());
+        });
     }
 }
