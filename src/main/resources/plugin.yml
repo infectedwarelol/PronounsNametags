@@ -9,6 +9,7 @@ softdepend:
   - PlaceholderAPI
   - LuckPerms
   - TAB
+  - LPC
 commands:
   pronounsnametags:
     description: PronounsNametags admin command.
