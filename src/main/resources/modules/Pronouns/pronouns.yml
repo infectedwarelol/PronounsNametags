@@ -1,0 +1,382 @@
+# Pronoun options shown in /pronouns, in this order.
+#
+# Add, remove or change entries freely, then run /pronounsnametags reload.
+# The key (for example he_him) is the id saved for players: a-z, 0-9, _ and - only.
+# Changing or removing a key makes players who used it show no pronouns until they pick again.
+#
+#   display     Text in the tag, up to 32 characters.
+#   color       Hex color like "#5B9BF5".
+#   head.texture  A textures.minecraft.net hash or URL, or a base64 texture value
+#                 (from minecraft-heads.com, "Value" field). Wins over head.owner.
+#   head.owner  A Minecraft name whose head is shown when texture is empty.
+#               The defaults use Mojang's official MHF_ heads.
+#   subject / object / possessive  Used by the %pronounsnametags_subject% style placeholders.
+#   lore        Lines under the head name.
+#   slot        Optional fixed slot on page 1 (must be one of gui.content-slots). -1 flows normally.
+#   permission  Optional. When set, only players with it see this option. Defaults to false.
+
+pronouns:
+  he_him:
+    display: "He/Him"
+    color: "#5B9BF5"
+    head:
+      texture: ""
+      owner: "MHF_Squid"
+    subject: "he"
+    object: "him"
+    possessive: "his"
+    lore:
+      - "&7Pronouns: &fhe / him / his"
+      - "&8Blue, like the blue stripes of the transgender flag"
+    slot: -1
+    permission: ""
+  she_her:
+    display: "She/Her"
+    color: "#F5A9B8"
+    head:
+      texture: ""
+      owner: "MHF_Pig"
+    subject: "she"
+    object: "her"
+    possessive: "hers"
+    lore:
+      - "&7Pronouns: &fshe / her / hers"
+      - "&8Pink, like the pink stripes of the transgender flag"
+    slot: -1
+    permission: ""
+  they_them:
+    display: "They/Them"
+    color: "#9C59D1"
+    head:
+      texture: ""
+      owner: "MHF_Enderman"
+    subject: "they"
+    object: "them"
+    possessive: "theirs"
+    lore:
+      - "&7Pronouns: &fthey / them / theirs"
+      - "&8Purple, from the nonbinary flag"
+    slot: -1
+    permission: ""
+  it_its:
+    display: "It/Its"
+    color: "#4ADE80"
+    head:
+      texture: ""
+      owner: "MHF_Slime"
+    subject: "it"
+    object: "it"
+    possessive: "its"
+    lore:
+      - "&7Pronouns: &fit / it / its"
+      - "&8Green"
+    slot: -1
+    permission: ""
+  he_they:
+    display: "He/They"
+    color: "#7DA2F7"
+    head:
+      texture: ""
+      owner: "MHF_Ocelot"
+    subject: "he, they"
+    object: "him, them"
+    possessive: "his, theirs"
+    lore:
+      - "&7Pronouns: &fhe/they"
+      - "&8Blue and purple"
+    slot: -1
+    permission: ""
+  she_they:
+    display: "She/They"
+    color: "#E59BD9"
+    head:
+      texture: ""
+      owner: "MHF_Chicken"
+    subject: "she, they"
+    object: "her, them"
+    possessive: "hers, theirs"
+    lore:
+      - "&7Pronouns: &fshe/they"
+      - "&8Pink and purple"
+    slot: -1
+    permission: ""
+  they_he:
+    display: "They/He"
+    color: "#8B7BE6"
+    head:
+      texture: ""
+      owner: "MHF_Golem"
+    subject: "they, he"
+    object: "them, him"
+    possessive: "theirs, his"
+    lore:
+      - "&7Pronouns: &fthey/he"
+      - "&8Purple and blue"
+    slot: -1
+    permission: ""
+  they_she:
+    display: "They/She"
+    color: "#C47AD8"
+    head:
+      texture: ""
+      owner: "MHF_MushroomCow"
+    subject: "they, she"
+    object: "them, her"
+    possessive: "theirs, hers"
+    lore:
+      - "&7Pronouns: &fthey/she"
+      - "&8Purple and pink"
+    slot: -1
+    permission: ""
+  he_she:
+    display: "He/She"
+    color: "#B8A4F0"
+    head:
+      texture: ""
+      owner: "MHF_Villager"
+    subject: "he, she"
+    object: "him, her"
+    possessive: "his, hers"
+    lore:
+      - "&7Pronouns: &fhe/she"
+      - "&8Blue and pink, like the genderfluid flag"
+    slot: -1
+    permission: ""
+  any:
+    display: "Any Pronouns"
+    color: "#FB923C"
+    head:
+      texture: ""
+      owner: "MHF_Pumpkin"
+    subject: "any"
+    object: "any"
+    possessive: "any"
+    lore:
+      - "&7Pronouns: &fany / any / any"
+      - "&8Orange"
+    slot: -1
+    permission: ""
+  ask:
+    display: "Ask Me"
+    color: "#9CA3AF"
+    head:
+      texture: ""
+      owner: "MHF_Question"
+    subject: ""
+    object: ""
+    possessive: ""
+    lore:
+      - "&7Ask this player which pronouns to use."
+    slot: -1
+    permission: ""
+  prefer_not:
+    display: "Prefer Not to Say"
+    color: "#6B7280"
+    head:
+      texture: ""
+      owner: "MHF_Chest"
+    subject: ""
+    object: ""
+    possessive: ""
+    lore:
+      - "&7This player prefers not to share pronouns."
+    slot: -1
+    permission: ""
+  use_name:
+    display: "Use My Name"
+    color: "#F3F4F6"
+    head:
+      texture: ""
+      owner: "MHF_Steve"
+    subject: ""
+    object: ""
+    possessive: ""
+    lore:
+      - "&7Refer to this player by name."
+    slot: -1
+    permission: ""
+  xe_xem:
+    display: "Xe/Xem"
+    color: "#FACC15"
+    head:
+      texture: ""
+      owner: "MHF_Blaze"
+    subject: "xe"
+    object: "xem"
+    possessive: "xyrs"
+    lore:
+      - "&7Pronouns: &fxe / xem / xyrs"
+      - "&8Yellow, from the nonbinary flag"
+    slot: -1
+    permission: ""
+  xe_xyr:
+    display: "Xe/Xyr"
+    color: "#F59E0B"
+    head:
+      texture: ""
+      owner: "MHF_LavaSlime"
+    subject: "xe"
+    object: "xyr"
+    possessive: "xyrs"
+    lore:
+      - "&7Pronouns: &fxe / xyr / xyrs"
+      - "&8Amber"
+    slot: -1
+    permission: ""
+  ze_zir:
+    display: "Ze/Zir"
+    color: "#10B981"
+    head:
+      texture: ""
+      owner: "MHF_Cactus"
+    subject: "ze"
+    object: "zir"
+    possessive: "zirs"
+    lore:
+      - "&7Pronouns: &fze / zir / zirs"
+      - "&8Emerald, from the genderqueer flag green"
+    slot: -1
+    permission: ""
+  ze_hir:
+    display: "Ze/Hir"
+    color: "#84CC16"
+    head:
+      texture: ""
+      owner: "MHF_Melon"
+    subject: "ze"
+    object: "hir"
+    possessive: "hirs"
+    lore:
+      - "&7Pronouns: &fze / hir / hirs"
+      - "&8Lime"
+    slot: -1
+    permission: ""
+  ze_zem:
+    display: "Ze/Zem"
+    color: "#14B8A6"
+    head:
+      texture: ""
+      owner: "MHF_CoconutG"
+    subject: "ze"
+    object: "zem"
+    possessive: "zes"
+    lore:
+      - "&7Pronouns: &fze / zem / zes"
+      - "&8Teal"
+    slot: -1
+    permission: ""
+  ey_em:
+    display: "Ey/Em"
+    color: "#E879F9"
+    head:
+      texture: ""
+      owner: "MHF_Cake"
+    subject: "ey"
+    object: "em"
+    possessive: "eirs"
+    lore:
+      - "&7Pronouns: &fey / em / eirs"
+      - "&8Orchid"
+    slot: -1
+    permission: ""
+  fae_faer:
+    display: "Fae/Faer"
+    color: "#C084FC"
+    head:
+      texture: ""
+      owner: "MHF_Present2"
+    subject: "fae"
+    object: "faer"
+    possessive: "faers"
+    lore:
+      - "&7Pronouns: &ffae / faer / faers"
+      - "&8Lilac, a fairy theme"
+    slot: -1
+    permission: ""
+  per_per:
+    display: "Per/Per"
+    color: "#CA8A04"
+    head:
+      texture: ""
+      owner: "MHF_OakLog"
+    subject: "per"
+    object: "per"
+    possessive: "pers"
+    lore:
+      - "&7Pronouns: &fper / per / pers"
+      - "&8Golden brown"
+    slot: -1
+    permission: ""
+  ve_ver:
+    display: "Ve/Ver"
+    color: "#E5E7EB"
+    head:
+      texture: ""
+      owner: "MHF_Sheep"
+    subject: "ve"
+    object: "ver"
+    possessive: "vis"
+    lore:
+      - "&7Pronouns: &fve / ver / vis"
+      - "&8White, from the agender flag"
+    slot: -1
+    permission: ""
+  e_em:
+    display: "E/Em"
+    color: "#EF4444"
+    head:
+      texture: ""
+      owner: "MHF_Spider"
+    subject: "e"
+    object: "em"
+    possessive: "eirs"
+    lore:
+      - "&7Pronouns: &fe / em / eirs"
+      - "&8Red"
+    slot: -1
+    permission: ""
+  co_cos:
+    display: "Co/Cos"
+    color: "#B45309"
+    head:
+      texture: ""
+      owner: "MHF_CoconutB"
+    subject: "co"
+    object: "co"
+    possessive: "cos"
+    lore:
+      - "&7Pronouns: &fco / co / cos"
+      - "&8Brown"
+    slot: -1
+    permission: ""
+  thon_thons:
+    display: "Thon/Thons"
+    color: "#DC2626"
+    head:
+      texture: ""
+      owner: "MHF_TNT"
+    subject: "thon"
+    object: "thon"
+    possessive: "thons"
+    lore:
+      - "&7Pronouns: &fthon / thon / thons"
+      - "&8Crimson"
+    slot: -1
+    permission: ""
+  ae_aer:
+    display: "Ae/Aer"
+    color: "#38BDF8"
+    head:
+      texture: ""
+      owner: "MHF_ArrowUp"
+    subject: "ae"
+    object: "aer"
+    possessive: "aers"
+    lore:
+      - "&7Pronouns: &fae / aer / aers"
+      - "&8Sky blue"
+    slot: -1
+    permission: ""
+
+# Managed by the plugin. Do not edit: it decides when this file is updated.
+config-version: 1

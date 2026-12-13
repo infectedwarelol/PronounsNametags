@@ -1,0 +1,35 @@
+name: PronounsNametags
+version: '${version}'
+main: dev.jules.pronounsnametags.PronounsNametags
+api-version: '1.21'
+description: PronounsNametags Plugin.
+author: Jules (infectedware)
+folia-supported: true
+softdepend:
+  - PlaceholderAPI
+  - LuckPerms
+  - TAB
+commands:
+  pronounsnametags:
+    description: PronounsNametags admin command.
+    usage: /pronounsnametags <set|clear|reload|modules|enable|disable>
+permissions:
+  pronounsnametags.admin:
+    description: Grants every PronounsNametags admin permission.
+    default: op
+    children:
+      pronounsnametags.set: true
+      pronounsnametags.reload: true
+      pronounsnametags.modules: true
+  pronounsnametags.pronouns:
+    description: Allows /pronouns to open the pronoun menu.
+    default: true
+  pronounsnametags.set:
+    description: Allows /pronounsnametags set and clear for any player.
+    default: op
+  pronounsnametags.reload:
+    description: Allows /pronounsnametags reload and /pronounsnametags reload <module>.
+    default: op
+  pronounsnametags.modules:
+    description: Allows /pronounsnametags modules, enable and disable.
+    default: op

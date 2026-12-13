@@ -1,0 +1,65 @@
+# PronounsNametags core configuration.
+#
+# The pronoun menu, nametags, tab list and chat live in the Pronouns module:
+# plugins/PronounsNametags/modules/Pronouns/config.yml
+# The list of pronouns lives in plugins/PronounsNametags/modules/Pronouns/pronouns.yml
+# Use /pronounsnametags reload after editing.
+
+# Shown in front of most messages as %prefix%.
+prefix: "&#C084FC&lPronouns&r&8 »&r"
+
+# Theme colors reused by every message.
+# Use %primary% for normal text and %accent% for values inside messages.
+theme:
+  primary: "&7"
+  accent: "&#E9D5FF"
+
+# Automatic updates. When a new jar raises the data schema, the data folder is
+# copied into plugins/PronounsNametags/backups before anything is migrated.
+updates:
+  # How many of those backups to keep. Older ones are deleted.
+  keep-backups: 5
+
+# Optional plugins. Each one is only used when it is installed.
+integrations:
+  placeholderapi:
+    # Registers %pronounsnametags_...% placeholders.
+    enabled: true
+  luckperms:
+    # Refreshes the tab list when ranks change and gives <prefix> to the chat "format" mode.
+    enabled: true
+  tab:
+    # When TAB is installed, leave nametags and the tab list to TAB.
+    # Add %pronounsnametags_tag% to your TAB config instead (see docs/integrations.md).
+    defer: true
+
+# Enable or disable modules. /pronounsnametags enable and disable change these.
+modules:
+  pronouns:
+    enabled: true
+
+# Core messages. Supports & codes, &#RRGGBB hex and MiniMessage tags.
+# Set a message to "" to hide it.
+messages:
+  no-permission: "%prefix% &cYou do not have permission to do that."
+  player-only: "%prefix% &cThis command is for players only."
+  usage: "%prefix% %primary%Usage: %accent%/pronounsnametags set|clear|reload|modules|enable|disable"
+  set-usage: "%prefix% %primary%Usage: %accent%/pronounsnametags set (player) (pronouns)"
+  clear-usage: "%prefix% %primary%Usage: %accent%/pronounsnametags clear (player)"
+  toggle-usage: "%prefix% %primary%Usage: %accent%/pronounsnametags %action% (module)"
+  unknown-player: "%prefix% &cNo player named %accent%%player% &chas joined this server."
+  unknown-pronouns: "%prefix% &cUnknown pronouns %accent%%pronouns%&c."
+  set-done: "%prefix% %primary%Set %accent%%player%%primary%'s pronouns to %accent%%pronouns%%primary%."
+  clear-done: "%prefix% %primary%Cleared %accent%%player%%primary%'s pronouns."
+  reloaded: "%prefix% &aConfiguration reloaded."
+  reloaded-module: "%prefix% &aReloaded %accent%%module% &7(%state%&7)"
+  unknown-module: "%prefix% &cUnknown module %accent%%module%&c."
+  module-off: "%prefix% &cThe %accent%%module% &cmodule is disabled."
+  module-enabled: "%prefix% &aEnabled %accent%%module%&a."
+  module-disabled: "%prefix% &cDisabled %accent%%module%&c."
+  module-failed: "%prefix% &c%module% could not start, see the console."
+  modules-header: "%prefix% %primary%Modules"
+  modules-line: "&8» %state% &f%module% &8(&7%folder%&8)"
+
+# Managed by the plugin. Do not edit: it decides when this file is updated.
+config-version: 1
