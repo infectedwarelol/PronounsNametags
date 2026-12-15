@@ -42,4 +42,4 @@ The jar is in `build/libs`. Drop it in your server's `plugins` folder and restar
 - **TAB.** When TAB is installed the plugin leaves nametags and the tab list to TAB. Put `%pronounsnametags_tag%` in your TAB config.
 - **Text.** `&` codes and `&#RRGGBB` hex by default, MiniMessage tags like `<gold>` also work.
 
-The flag heads come from minecraft-heads.com. [docs/head-textures.md](docs/head-textures.md) lists which flag each option uses.
+The flag heads come from minecraft-heads.com.
